@@ -4,9 +4,9 @@ import { Link } from '@tanstack/react-router'
 type Props = {
   title: string
   description: string
+  tags?: ReadonlyArray<string>
   bgClass?: string
   revealDelay?: 0 | 1 | 2 | 3 | 4
-  height?: number
   slug?: string
   children?: ReactNode
 }
@@ -14,9 +14,9 @@ type Props = {
 export function ProjectCard({
   title,
   description,
+  tags = [],
   bgClass = 'bg-white',
   revealDelay = 0,
-  height = 569,
   slug,
   children,
 }: Props) {
@@ -25,8 +25,7 @@ export function ProjectCard({
   const body = (
     <>
       <div
-        className={`relative w-full overflow-hidden ${bgClass}`}
-        style={{ height: `${height}px` }}
+        className={`relative aspect-[3/2] w-full overflow-hidden ${bgClass}`}
       >
         {children}
       </div>
@@ -36,6 +35,19 @@ export function ProjectCard({
         <div className="mt-2 max-w-105 text-[13px] leading-tight font-normal text-[#888]">
           {description}
         </div>
+        {tags.length > 0 && (
+          <ul className="mt-[14px] flex flex-wrap gap-[8px]" aria-label="Project type">
+            {tags.map((tag, i) => (
+              <li
+                key={tag}
+                className="kh-project-tag rounded-[4px] bg-white/10 px-[10px] py-[5px] text-[13px] text-white/75"
+                style={{ transitionDelay: `${i * 60}ms` }}
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </>
   )

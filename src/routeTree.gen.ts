@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkRouteImport } from './routes/work'
+import { Route as TeamRouteImport } from './routes/team'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkSlugRouteImport } from './routes/work_.$slug'
@@ -18,6 +19,11 @@ import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 const WorkRoute = WorkRouteImport.update({
   id: '/work',
   path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -44,6 +50,7 @@ const ResourcesSlugRoute = ResourcesSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/team': typeof TeamRoute
   '/work': typeof WorkRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/team': typeof TeamRoute
   '/work': typeof WorkRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -59,19 +67,27 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
+  '/team': typeof TeamRoute
   '/work': typeof WorkRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/work_/$slug': typeof WorkSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contact' | '/work' | '/resources/$slug' | '/work/$slug'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/team'
+    | '/work'
+    | '/resources/$slug'
+    | '/work/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/work' | '/resources/$slug' | '/work/$slug'
+  to: '/' | '/contact' | '/team' | '/work' | '/resources/$slug' | '/work/$slug'
   id:
     | '__root__'
     | '/'
     | '/contact'
+    | '/team'
     | '/work'
     | '/resources/$slug'
     | '/work_/$slug'
@@ -80,6 +96,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactRoute: typeof ContactRoute
+  TeamRoute: typeof TeamRoute
   WorkRoute: typeof WorkRoute
   ResourcesSlugRoute: typeof ResourcesSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
@@ -92,6 +109,13 @@ declare module '@tanstack/react-router' {
       path: '/work'
       fullPath: '/work'
       preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -128,6 +152,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactRoute: ContactRoute,
+  TeamRoute: TeamRoute,
   WorkRoute: WorkRoute,
   ResourcesSlugRoute: ResourcesSlugRoute,
   WorkSlugRoute: WorkSlugRoute,

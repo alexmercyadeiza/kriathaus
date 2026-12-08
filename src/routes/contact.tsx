@@ -42,7 +42,7 @@ const EMPTY_FORM: FormState = {
 }
 
 const inlineInput =
-  'inline-block min-w-[260px] border-b border-white/25 bg-transparent pb-[6px] text-white placeholder:text-white/30 outline-none transition-colors duration-200 focus:border-white'
+  'inline-block min-w-[260px] max-md:min-w-0 max-md:max-w-full border-b border-white/25 bg-transparent pb-[6px] text-white placeholder:text-white/30 outline-none transition-colors duration-200 focus:border-white'
 
 const BUDGET_RANGES = [
   '$1k–$5k',
@@ -101,25 +101,20 @@ function ContactPage() {
   return (
     <div ref={rootRef} className="relative bg-black">
       <div
-        className="relative"
-        style={{
-          width: '1440px',
-          height: '2223px',
-          zoom: 'var(--kh-k, 1)',
-        }}
+        className="kh-canvas relative h-[2223px] max-md:h-auto"
       >
         <Header />
 
-        <main className="absolute left-1/2 top-[220px] w-[1320px] -translate-x-1/2">
+        <main className="absolute left-1/2 top-[220px] w-[1320px] -translate-x-1/2 max-md:static max-md:mx-[20px] max-md:w-auto max-md:translate-x-0 max-md:pt-[120px]">
           {/* Eyebrow */}
-          <div className="kh-reveal mb-[28px] flex items-center gap-[14px]">
+          <div className="kh-reveal mb-[28px] flex items-center gap-[14px] max-md:mb-[16px]">
             <span className="text-[13px] uppercase tracking-[0.22em] text-white/60">
               Get in touch
             </span>
           </div>
 
           {/* Massive headline */}
-          <h1 className="kh-reveal max-w-[1180px] text-[120px] font-medium leading-[0.95] tracking-[-0.02em] text-white">
+          <h1 className="kh-reveal max-w-[1180px] text-[120px] font-medium leading-[0.95] tracking-[-0.02em] text-white max-md:text-[52px] max-md:leading-[1]">
             Let&rsquo;s make
             <br />
             something good.
@@ -128,9 +123,9 @@ function ContactPage() {
           {/* Conversational form */}
           <form
             onSubmit={handleSubmit}
-            className="kh-reveal kh-reveal-d1 mt-[120px] max-w-[1180px]"
+            className="kh-reveal kh-reveal-d1 mt-[120px] max-w-[1180px] max-md:mt-[56px]"
           >
-            <p className="text-[36px] font-light leading-[1.7] text-white/90">
+            <p className="text-[36px] font-light leading-[1.7] text-white/90 max-md:text-[22px] max-md:leading-[1.9]">
               Hi, I&rsquo;m{' '}
               <input
                 type="text"
@@ -139,7 +134,7 @@ function ContactPage() {
                 value={form.name}
                 onChange={(e) => update('name', e.target.value)}
                 placeholder="John Doe"
-                className={`${inlineInput} text-[36px]`}
+                className={`${inlineInput} text-[36px] max-md:text-[22px]`}
                 size={14}
               />
               . You can reach me at{' '}
@@ -150,7 +145,7 @@ function ContactPage() {
                 value={form.email}
                 onChange={(e) => update('email', e.target.value)}
                 placeholder="hello@you.com"
-                className={`${inlineInput} text-[36px]`}
+                className={`${inlineInput} text-[36px] max-md:text-[22px]`}
                 size={18}
               />
               . I&rsquo;d like to chat about a{' '}
@@ -174,7 +169,8 @@ function ContactPage() {
                   setBudgetError(false)
                 }}
               />
-              . Here&rsquo;s a bit more about it:
+              <span className="max-md:hidden">. </span>
+              Here&rsquo;s a bit more about it:
             </p>
 
             <textarea
@@ -184,10 +180,10 @@ function ContactPage() {
               onChange={(e) => update('project', e.target.value)}
               placeholder="A few sentences about the project, timeline, budget, or anything else you want us to know."
               rows={4}
-              className="mt-[40px] block h-[220px] w-full resize-none border-b border-white/25 bg-transparent pb-[12px] text-[26px] font-light leading-[1.5] text-white placeholder:text-white/30 outline-none transition-colors duration-200 focus:border-white"
+              className="mt-[40px] block h-[220px] w-full resize-none border-b border-white/25 bg-transparent pb-[12px] text-[26px] max-md:mt-[24px] max-md:h-[160px] max-md:text-[18px] font-light leading-[1.5] text-white placeholder:text-white/30 outline-none transition-colors duration-200 focus:border-white"
             />
 
-            <p className="mt-[40px] text-[36px] font-light leading-[1.7] text-white/90">
+            <p className="mt-[40px] text-[36px] font-light leading-[1.7] text-white/90 max-md:mt-[28px] max-md:text-[22px] max-md:leading-[1.9]">
               I found you through{' '}
               <input
                 type="text"
@@ -195,7 +191,7 @@ function ContactPage() {
                 value={form.source}
                 onChange={(e) => update('source', e.target.value)}
                 placeholder="Twitter"
-                className={`${inlineInput} text-[36px]`}
+                className={`${inlineInput} text-[36px] max-md:w-[120px] max-md:text-[22px]`}
                 size={14}
               />
               .
@@ -203,7 +199,7 @@ function ContactPage() {
 
             <button
               type="submit"
-              className="kh-cta-dark mt-[60px] inline-flex h-[72px] items-center gap-[14px] rounded-full bg-white px-[40px] text-[20px] font-medium text-black"
+              className="kh-cta-dark mt-[60px] inline-flex h-[72px] items-center gap-[14px] rounded-full bg-white px-[40px] text-[20px] font-medium text-black max-md:mt-[40px] max-md:h-[56px] max-md:w-full max-md:justify-center max-md:text-[17px]"
             >
               Send it
               <span aria-hidden="true" className="text-[22px]">
@@ -213,11 +209,11 @@ function ContactPage() {
           </form>
 
           {/* What happens next — horizontal step strip */}
-          <section className="kh-reveal kh-reveal-d2 mt-[180px] border-t border-white/15 pt-[48px]">
+          <section className="kh-reveal kh-reveal-d2 mt-[180px] border-t border-white/15 pt-[48px] max-md:mt-[80px] max-md:pt-[32px]">
             <p className="text-[14px] uppercase tracking-[0.22em] text-white/60">
               What happens next
             </p>
-            <div className="mt-[32px] grid grid-cols-3 gap-[40px]">
+            <div className="mt-[32px] grid grid-cols-3 gap-[40px] max-md:mt-[24px] max-md:grid-cols-1 max-md:gap-[28px]">
               <Step num="01" title="We review">
                 We read every message and figure out the best way to respond.
               </Step>
@@ -232,7 +228,9 @@ function ContactPage() {
           </section>
         </main>
 
-        <Footer top={1900} />
+        <div className="max-md:mt-[96px]">
+          <Footer top={1900} />
+        </div>
       </div>
     </div>
   )
@@ -298,12 +296,12 @@ function MultiSelect({
   }
 
   return (
-    <span ref={wrapRef} className="relative ml-[10px] inline text-[36px]">
+    <span ref={wrapRef} className="relative ml-[10px] inline text-[36px] max-md:my-[6px] max-md:ml-0 max-md:block max-md:text-[22px]">
       <span className="contents">
         {value.map((option) => (
           <span
             key={option}
-            className="mr-[10px] inline-flex items-center gap-[6px] rounded-full bg-white/10 py-[6px] pl-[18px] pr-[8px] align-middle text-[20px] text-white"
+            className="mr-[10px] inline-flex items-center gap-[6px] rounded-full bg-white/10 py-[6px] pl-[18px] pr-[8px] align-middle text-[20px] text-white max-md:mr-[6px] max-md:mb-[6px] max-md:pl-[14px] max-md:text-[15px]"
           >
             {option}
             <button
@@ -349,7 +347,7 @@ function MultiSelect({
             viewBox="0 0 24 24"
             fill="none"
             aria-hidden="true"
-            className={`ml-[6px] inline-block align-middle text-white/50 transition-transform duration-200 ${
+            className={`ml-[6px] inline-block align-middle text-white/50 max-md:size-[28px] transition-transform duration-200 ${
               open ? 'rotate-180' : ''
             }`}
           >
@@ -368,8 +366,8 @@ function MultiSelect({
         <ul
           role="listbox"
           aria-multiselectable="true"
-          style={{ width: minWidth }}
-          className="absolute left-0 top-[calc(100%+12px)] z-20 overflow-hidden rounded-b-[14px] border border-white/12 bg-[#0a0a0a] shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
+          style={{ '--kh-w': `${minWidth}px` } as React.CSSProperties}
+          className="absolute left-0 top-[calc(100%+12px)] z-20 w-[var(--kh-w)] overflow-hidden max-md:w-full rounded-b-[14px] border border-white/12 bg-[#0a0a0a] shadow-[0_24px_70px_rgba(0,0,0,0.65)]"
         >
           {options.map((option, i) => {
             const selected = value.includes(option)
@@ -379,7 +377,7 @@ function MultiSelect({
                   type="button"
                   onClick={() => toggle(option)}
                   onMouseEnter={() => setActive(i)}
-                  className={`flex w-full items-center gap-[16px] px-[24px] py-[13px] text-left text-[22px] transition-colors duration-150 ${
+                  className={`flex w-full items-center gap-[16px] px-[24px] py-[13px] text-left text-[22px] max-md:px-[18px] max-md:text-[17px] transition-colors duration-150 ${
                     i === active ? 'bg-white/8' : ''
                   } ${selected ? 'text-white' : 'text-white/65'}`}
                 >
@@ -479,7 +477,7 @@ function Dropdown({
   }
 
   return (
-    <span ref={wrapRef} className="relative inline-block align-baseline">
+    <span ref={wrapRef} className="relative inline-block align-baseline max-md:my-[6px] max-md:block">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -487,7 +485,7 @@ function Dropdown({
         aria-haspopup="listbox"
         aria-expanded={open}
         style={{ minWidth }}
-        className={`inline-flex items-center justify-between gap-[16px] border-b pb-[6px] text-left text-[36px] outline-none transition-colors duration-200 ${
+        className={`inline-flex items-center justify-between gap-[16px] border-b pb-[6px] text-left text-[36px] outline-none max-md:flex max-md:w-full max-md:text-[22px] transition-colors duration-200 ${
           invalid
             ? 'border-red-400/70'
             : open
@@ -502,7 +500,7 @@ function Dropdown({
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"
-          className={`shrink-0 self-center text-white/50 transition-transform duration-200 ${
+          className={`shrink-0 self-center text-white/50 max-md:size-[28px] transition-transform duration-200 ${
             open ? 'rotate-180' : ''
           }`}
         >
@@ -530,7 +528,7 @@ function Dropdown({
                   type="button"
                   onClick={() => choose(option)}
                   onMouseEnter={() => setActive(i)}
-                  className={`flex w-full items-center justify-between px-[24px] py-[13px] text-left text-[22px] transition-colors duration-150 ${
+                  className={`flex w-full items-center justify-between px-[24px] py-[13px] text-left text-[22px] max-md:px-[18px] max-md:text-[17px] transition-colors duration-150 ${
                     i === active ? 'bg-white/8' : ''
                   } ${selected ? 'text-white' : 'text-white/65'}`}
                 >

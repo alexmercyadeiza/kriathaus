@@ -1,12 +1,31 @@
+import { BRAND_PROJECTS } from './brand-projects'
+import { DIGITAL_PROJECTS } from './digital-projects'
+
 export const PROJECT_DESC = {
   // TODO: replace this placeholder summary with the real Aurum description.
   aurum:
     'A brand identity and visual system for Aurum, developed across the core mark, typography, color, and the way the brand shows up in the world.',
 } as const
 
-export type ImageRef = { image: string; alt: string }
+// Type tags shown on project cards (revealed on hover).
+export const PROJECT_TAGS = {
+  aurum: ['Fintech', 'Brand identity'],
+} as const
+
+export type ImageRef = {
+  image: string
+  alt: string
+  color?: string
+  padded?: boolean
+}
 
 export type ProjectMediaBlock =
+  | {
+      kind: 'gallery'
+      images: Array<ImageRef>
+      label: string
+      rationale: string
+    }
   | {
       kind: 'figure-full'
       image?: string
@@ -47,16 +66,33 @@ export type ProjectMediaBlock =
     }
   | { kind: 'quote'; text: string; attribution?: string }
   | { kind: 'stats'; items: Array<{ value: string; label: string }> }
+  | {
+      // Numbered list of workstreams, for projects with a broad delivery scope.
+      kind: 'scope'
+      label: string
+      items: Array<{ title: string; text: string }>
+    }
 
 export type Project = {
-  slug: 'aurum'
+  slug: string
   title: string
   client: string
-  year: string
+  presentation?: 'minimal'
+  year?: string
   industry: string
+  focus?: string
+  tags?: Array<string>
   disciplines: Array<string>
   shortDescription: string
-  cover: { image?: string; bg?: string; alt: string }
+  cover: {
+    image?: string
+    bg?: string
+    alt: string
+    color?: string
+    // 'mulla' renders the animated logo cover (MullaCover.tsx).
+    layout?: 'image' | 'logo' | 'split' | 'mulla'
+    secondary?: ImageRef
+  }
   intro: string
   body: Array<ProjectMediaBlock>
 }
@@ -68,6 +104,8 @@ const SLIDE = 'aspect-[4/3]'
 // TODO: the meta and narrative copy below are placeholders. Replace with the
 // real client details and project story when ready.
 export const PROJECTS: Array<Project> = [
+  ...DIGITAL_PROJECTS,
+  ...BRAND_PROJECTS,
   {
     slug: 'aurum',
     title: 'Aurum',

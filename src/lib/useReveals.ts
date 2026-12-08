@@ -1,7 +1,10 @@
 import { useEffect } from 'react'
 import type { RefObject } from 'react'
 
-export function useReveals(rootRef: RefObject<HTMLDivElement | null>) {
+export function useReveals(
+  rootRef: RefObject<HTMLDivElement | null>,
+  contentKey?: string,
+) {
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
@@ -23,5 +26,5 @@ export function useReveals(rootRef: RefObject<HTMLDivElement | null>) {
     )
     nodes.forEach((n) => io.observe(n))
     return () => io.disconnect()
-  }, [rootRef])
+  }, [rootRef, contentKey])
 }
