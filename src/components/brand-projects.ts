@@ -93,6 +93,22 @@ export const BRAND_PROJECTS: Array<Project> = [
       '#ffffff',
     ),
     body: [
+      {
+        kind: 'pair',
+        primary: asset(
+          'subpal',
+          'streaming-at-home',
+          'A television showing Netflix in a blue-lit living room',
+        ),
+        secondary: asset(
+          'subpal',
+          'friends-sharing',
+          'Three friends enjoying a moment together with their phones',
+        ),
+        label: 'Good things, shared',
+        rationale:
+          'From a quiet night in to catching up with friends, the photography connects SubPal to the everyday moments that make sharing worthwhile.',
+      },
       gallery(
         'Designed and built for sharing',
         'Our UI/UX and development work brought subscription sharing and management into one product experience. Clear screens help people see their subscriptions, share costs and keep track of their plans.',
@@ -123,6 +139,22 @@ export const BRAND_PROJECTS: Array<Project> = [
             'subpal',
             'campaign-3',
             'SubPal account and subscription introduction',
+          ),
+        ],
+      ),
+      gallery(
+        'More of what you enjoy',
+        'Films, favourite shows and time together. Warm, expressive photography keeps the story focused on the people behind each subscription.',
+        [
+          asset(
+            'subpal',
+            'cinema-together',
+            'Two people smiling as they watch a film at the cinema',
+          ),
+          asset(
+            'subpal',
+            'laptop-entertainment',
+            'A man using a laptop against a purple and blue studio backdrop',
           ),
         ],
       ),
